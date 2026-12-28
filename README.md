@@ -2,6 +2,16 @@
 
 A console-based bank management system written in **C++** using Object-Oriented Programming, with data stored in text files.
 
+## Try It
+**[Download for Windows (BankSystem.zip)](https://github.com/mariamashraf-fs/Bank-System/releases/latest/download/BankSystem.zip)**
+
+Extract all files, then run `Bank System.exe`. No Visual Studio needed.
+
+## Demo
+Watch a full walkthrough of the Client, Employee, and Admin menus:
+
+https://github.com/user-attachments/assets/71af5068-9dc3-4975-814c-6472667a38d0
+
 ## Features
 - **Client:** view account info, check balance, deposit, withdraw, transfer money, and change password
 - **Employee:** add, list, search, and edit clients
@@ -16,7 +26,7 @@ A console-based bank management system written in **C++** using Object-Oriented 
 ## Tech Stack
 C++, STL, File I/O, Visual Studio (Windows only)
 
-## Run Locally
+## Run From Source
 1. Clone the repository:
    ```bash
    git clone https://github.com/mariamashraf-fs/Bank-System.git
