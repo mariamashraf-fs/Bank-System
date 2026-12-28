@@ -8,7 +8,9 @@ A console-based bank management system written in **C++** using Object-Oriented 
 Extract all files, then run `Bank System.exe`. No Visual Studio needed.
 
 ## Demo
-Watch a full walkthrough of the Client, Employee, and Admin menus: [Bank System demo video](https://raw.githubusercontent.com/mariamashraf-fs/Bank-System/master/Bank-System-Demo.mp4)
+Watch a full walkthrough of the Client, Employee, and Admin menus:
+
+https://github.com/user-attachments/assets/71af5068-9dc3-4975-814c-6472667a38d0
 
 ## Features
 - **Client:** view account info, check balance, deposit, withdraw, transfer money, and change password
