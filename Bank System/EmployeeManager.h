@@ -34,6 +34,7 @@ public:
         employee->addClient(newClient);
         FileManager fileManager;
         fileManager.addClient(newClient);
+        FilesHelper::saveLast("ClientLastID.txt", id + 1);
         cout << "New client added successfully!\n";
     }
 
@@ -87,7 +88,7 @@ public:
                 client.set_password(password);
                 client.set_balance(balance);
 
-                fileManager.updateClientFile(); 
+                fileManager.updateClientFile();
                 cout << "Client info updated successfully!\n";
                 break;
             }
@@ -140,6 +141,3 @@ public:
         }
     }
 };
-
-
-

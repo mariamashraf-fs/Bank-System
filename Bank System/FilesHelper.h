@@ -56,8 +56,6 @@ public:
             ofstream file("Clients.txt", ios::app);
             if (file) {
                 file << c.get_id() << "/" << c.get_name() << "/" << c.get_password() << "/" << c.get_balance() << endl;
-                int lastId = getLast("ClientLastID.txt");
-                saveLast("ClientLastID.txt", lastId + 1);
             }
             else {
                 throw runtime_error("Unable to open Clients.txt");
@@ -67,13 +65,14 @@ public:
             cout << e.what() << endl;
         }
     }
+
     static void saveEmployee(const string& fileName, const string& lastIdFile, const Employee& e) {
         try {
             ofstream file(fileName, ios::app);
             if (file) {
                 file << e.get_id() << "/" << e.get_name() << "/" << e.get_password() << "/" << e.get_salary() << endl;
-                int lastId = getLast(lastIdFile);  
-                saveLast(lastIdFile, lastId + 1); 
+                int lastId = getLast(lastIdFile);
+                saveLast(lastIdFile, lastId + 1);
             }
             else {
                 throw runtime_error("Unable to open " + fileName);
@@ -84,58 +83,50 @@ public:
         }
     }
 
+    static vector<Client>& getClients() {
+        Client::getAllClients().clear();
+        try {
+            ifstream file("Clients.txt");
+            string line;
+            while (getline(file, line)) {
+                Client::getAllClients().emplace_back(Parser::parseToClient(line));
+            }
+        }
+        catch (const exception& e) {
+            cout << e.what() << endl;
+        }
+        return Client::getAllClients();
+    }
 
+    static vector<Employee>& getEmployees() {
+        Employee::getAllEmployees().clear();
+        try {
+            ifstream file("Employees.txt");
+            string line;
+            while (getline(file, line)) {
+                Employee::getAllEmployees().emplace_back(Parser::parseToEmployee(line));
+            }
+        }
+        catch (const exception& e) {
+            cout << e.what() << endl;
+        }
+        return Employee::getAllEmployees();
+    }
 
-     static vector<Client>& getClients() {
-         Client::getAllClients().clear(); 
-         try {
-             ifstream file("Clients.txt");
-             string line;
-             while (getline(file, line)) {
-                 Client::getAllClients().emplace_back(Parser::parseToClient(line));
-             }
-         }
-         catch (const exception& e) {
-             cout << e.what() << endl;
-         }
-         return Client::getAllClients();
-     }
-
-     static vector<Employee>& getEmployees() {
-         Employee::getAllEmployees().clear();
-
-         try {
-             ifstream file("Employees.txt");
-             string line;
-             while (getline(file, line)) {
-                 Employee::getAllEmployees().emplace_back(Parser::parseToEmployee(line));
-             }
-         }
-         catch (const exception& e) {
-             cout << e.what() << endl;
-         }
-
-         return Employee::getAllEmployees();
-     }
-
-
-     static vector<Admin>& getAdmins() {
-         Admin::getAllAdmins().clear();
-
-         try {
-             ifstream file("Admins.txt");
-             string line;
-             while (getline(file, line)) {
-                 Admin::getAllAdmins().emplace_back(Parser::parseToAdmin(line));
-             }
-         }
-         catch (const exception& e) {
-             cout << e.what() << endl;
-         }
-
-         return Admin::getAllAdmins();
-     }
-
+    static vector<Admin>& getAdmins() {
+        Admin::getAllAdmins().clear();
+        try {
+            ifstream file("Admins.txt");
+            string line;
+            while (getline(file, line)) {
+                Admin::getAllAdmins().emplace_back(Parser::parseToAdmin(line));
+            }
+        }
+        catch (const exception& e) {
+            cout << e.what() << endl;
+        }
+        return Admin::getAllAdmins();
+    }
 
     static void clearFile(const string& fileName, const string& lastIdFile) {
         try {
@@ -153,5 +144,3 @@ public:
         }
     }
 };
-
-
